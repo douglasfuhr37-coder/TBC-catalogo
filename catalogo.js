@@ -22,7 +22,10 @@ const PRODUCTS = [
       "Limão Siciliano",
       "Maçã e Canela",
       "Pimenta Rosa",
-      "Vanilla Daslu"
+      "Vanilla Daslu",
+      "Cravo e Canela",
+      "Capim e Limão",
+      "Trussardi"
     ],
     "desc": "Perfume o ambiente com praticidade e deixe a casa com sensação de cuidado.",
     "localPrice": 39.9,
@@ -37,21 +40,18 @@ const PRODUCTS = [
     "frags": [
       "Alecrim",
       "Bamboo",
-      "Especiarias do Brasil",
       "Flor de Algodão",
       "Flor de Cerejeira",
       "Flor de Figo",
       "Flor de Laranjeira",
       "Lavanda Francesa",
-      "Ameixa Negra",
       "Cereja com Avelã",
       "Chá Branco",
       "Romã com Baunilha",
       "Vanilla Black",
       "Limão Siciliano",
-      "Maçã e Canela",
-      "Pimenta Rosa",
-      "Vanilla Daslu"
+      "Vanilla Daslu",
+      "Comfort"
     ],
     "desc": "Fragrância suave para tecidos, roupas de cama e aquele toque de casa aconchegante.",
     "localPrice": 36.9,
@@ -80,7 +80,10 @@ const PRODUCTS = [
       "Limão Siciliano",
       "Maçã e Canela",
       "Pimenta Rosa",
-      "Vanilla Daslu"
+      "Vanilla Daslu",
+      "Cravo e Canela",
+      "Capim e Limão",
+      "Trussardi"
     ],
     "desc": "Perfuma continuamente o ambiente e também compõe a decoração.",
     "localPrice": 49.9,
@@ -140,20 +143,16 @@ const PRODUCTS = [
     "frags": [
       "Alecrim",
       "Bamboo",
-      "Especiarias do Brasil",
       "Flor de Algodão",
       "Flor de Cerejeira",
       "Flor de Figo",
       "Flor de Laranjeira",
       "Lavanda Francesa",
-      "Ameixa Negra",
       "Cereja com Avelã",
       "Chá Branco",
       "Romã com Baunilha",
       "Vanilla Black",
       "Limão Siciliano",
-      "Maçã e Canela",
-      "Pimenta Rosa",
       "Vanilla Daslu"
     ],
     "desc": "Home Spray + Água para Lençóis + Difusor de Varetas. O trio completo com valor especial.",
@@ -178,7 +177,16 @@ const PRODUCTS = [
       "Pimenta Rosa",
       "Flor de Laranjeira",
       "Flor de Figo",
-      "Alecrim"
+      "Alecrim",
+      "Limão Siciliano",
+      "Chá Branco",
+      "Manga Verde",
+      "Madeiras Nobres",
+      "Maçã e Canela",
+      "Trussardi",
+      "Romã com Baunilha",
+      "Vanilla Black",
+      "Vanilla Daslu"
     ],
     "desc": "Essência concentrada em frasco de 10 ml, disponível em várias fragrâncias.",
     "localPrice": 19.9,
@@ -196,7 +204,8 @@ const PRODUCTS = [
       "Maçã Verde",
       "Pêssego",
       "Melancia",
-      "Maracujá"
+      "Maracujá",
+      "Romã com Baunilha"
     ],
     "desc": "Seu momento de banho com a fragrância que você escolher."
   },
