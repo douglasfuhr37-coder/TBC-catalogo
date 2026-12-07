@@ -244,3 +244,16 @@ for (const promo of [
 const FREIGHT = {"Balneário Camboriú": 0, "Camboriú": 0, "Itajaí": 10, "Itapema": 15, "Brusque": 20, "Porto Belo": 20};
 // Configure o endereço confirmado da marca para ativar os acessos ao Instagram.
 const CONTACTS = { instagram: 'https://www.instagram.com/tbc.casaebemestar/' };
+// Coleção de Natal 2026: kits com Difusor + Home Spray + pano de louça natalino.
+// O botão abre o WhatsApp direto com o nome do kit. Para tirar a faixa depois do Natal, deixe a lista vazia: const NATAL = [];
+// Selo dos kits. Perto de 18–19/12, trocar para 'Últimas unidades'.
+const NATAL_BADGE = '🎁 Pronto para presentear';
+const NATAL_PRICE = {local: 115, shopee: 124.9};
+const NATAL = [
+  {name: 'Brilho de Natal', image: 'natal-brilho', colors: ['#efe0c8', '#4a2f22', '#a8322d']},
+  {name: 'Bosque Natalino', image: 'natal-bosque', colors: ['#d6e0cc', '#24392a', '#2f6b3f']},
+  {name: 'Memórias de Dezembro', image: 'natal-memorias', colors: ['#ecd9bf', '#4b3424', '#9c5a2c']},
+  {name: 'Doce Magia', image: 'natal-docemagia', colors: ['#f1d7d4', '#5a2a2e', '#b03a48']}
+];
+// Abertura que gira: com true, mostra só os 4 kits de Natal. Para voltar às cenas de antes (Kit TBC, Body Splash, Geleia), troque para false.
+const NATAL_HERO = true;

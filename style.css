@@ -36,3 +36,41 @@
 @media(prefers-reduced-motion:reduce){.bookMock{transition:none}}
 /* Capas com as fotos de assets/cursos ocupando a capa inteira. */
 .courseCover{--sceneInk:#354334;background:#eddbc3;padding:0}.courseCover .coverPhoto{width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;border-radius:0;box-shadow:none;transition:transform .6s}.courseCard:hover .courseCover .coverPhoto{transform:scale(1.03)}
+
+/* Coleção de Natal 2026: faixa logo abaixo da abertura. */
+:root{--natal:#9b2c2c;--natalGold:#b8893a}
+.natal{padding-block:64px}
+.natalIntro{max-width:620px;margin-bottom:34px}
+.natalIntro .eyebrow{color:var(--natal)}
+.natalIntro h2 em{color:var(--natal)}
+.natalIntro p{font-size:13px;margin:14px 0 0}
+.natalGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.natalCard{background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
+.natalPhoto{position:relative;aspect-ratio:4/5;background:#eddbc3;overflow:hidden}
+.natalPhoto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.natalCard:hover .natalPhoto img{transform:scale(1.04)}
+.natalBadge{position:absolute;top:12px;left:12px;z-index:1;background:var(--natal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.4px;padding:6px 11px;border-radius:20px}
+.natalInfo{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.natalInfo .eyebrow{font-size:9px;margin:0 0 6px;color:var(--natalGold)}
+.natalInfo h3{font-size:23px;margin-bottom:12px}
+.natalPrices{margin:auto 0 16px}
+.natalPrices strong{display:block;font-size:20px;font-weight:600;color:var(--natal)}
+.natalPrices span{font-size:12px;color:var(--muted)}
+.natalBuy{display:block;text-align:center;padding:13px 14px;border-radius:3px;background:var(--wa);color:#fff;font-size:12px;font-weight:700;text-decoration:none;letter-spacing:.3px}
+.natalBuy:hover{filter:brightness(1.1)}
+@media (max-width:1000px){.natalGrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.natal{padding-block:44px}.natalGrid{gap:12px}.natalInfo{padding:13px 12px 14px}.natalInfo h3{font-size:18px;margin-bottom:8px}.natalPrices strong{font-size:16px}.natalPrices span{font-size:11px}.natalBadge{font-size:9px;padding:5px 8px;top:8px;left:8px}.natalBuy{padding:11px 8px;font-size:11px}}
+@media (prefers-reduced-motion:reduce){.natalPhoto img{transition:none}}
+
+/* Abertura de Natal (NATAL_HERO em catalogo.js). */
+.campaignNatal{background:var(--scene)}
+.campaignNatal .campaignPhoto{max-width:430px}
+.campaignNatal .campaignPhoto img{aspect-ratio:4/5;object-fit:cover}
+.campaignNatal .natalBadge{top:16px;left:auto;right:16px;font-size:12px;z-index:2}
+.natalHeroPrice{margin:-6px 0 22px}
+.natalHeroPrice strong{display:block;font-size:30px;font-weight:600;color:var(--sceneAccent);letter-spacing:-.5px}
+.natalHeroPrice span{font-size:12px;color:var(--sceneInk);opacity:.75}
+.natalHeroActions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.natalHeroAll{font-size:12px;color:var(--sceneInk);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.campaignNatal.isActive .natalHeroPrice,.campaignNatal.isActive .natalHeroActions{animation:campaignTextIn .8s .35s both}
+@media(max-width:750px){.campaignNatal .campaignPhoto{max-width:230px}.campaignNatal .campaignCopy h1{font-size:36px}.natalHeroPrice{margin:-4px 0 16px}.natalHeroPrice strong{font-size:24px}.natalHeroActions{gap:14px}.campaignNatal .natalBadge{font-size:9px;top:10px;right:10px}}

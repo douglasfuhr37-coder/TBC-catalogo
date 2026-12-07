@@ -227,6 +227,34 @@ if (typeof CONTACTS !== 'undefined' && CONTACTS.instagram) {
 }
 render();
 
+// Natal: troca as cenas da abertura pelos 4 kits. As cenas originais continuam no index.html e voltam com NATAL_HERO = false.
+(() => {
+  if (typeof NATAL_HERO === 'undefined' || !NATAL_HERO || typeof NATAL === 'undefined' || !NATAL.length) return;
+  const box = document.querySelector('.campaignSlides'), dotsBox = document.querySelector('.campaignDots');
+  if (!box || !dotsBox) return;
+  box.replaceChildren(); dotsBox.replaceChildren();
+  NATAL.forEach((k, i) => {
+    const slide = document.createElement('article');
+    slide.className = 'campaignSlide campaignNatal' + (i ? '' : ' isActive'); slide.dataset.slide = i; slide.hidden = i > 0;
+    slide.setAttribute('role', 'group'); slide.setAttribute('aria-roledescription', 'cena'); slide.setAttribute('aria-label', (i + 1) + ' de ' + NATAL.length + ': Kit de Natal ' + k.name);
+    const [scene, ink, accent] = k.colors || ['#efe0c8', '#4a2f22', '#a8322d'];
+    slide.style.cssText = '--scene:' + scene + ';--sceneInk:' + ink + ';--sceneAccent:' + accent;
+    slide.innerHTML = '<svg class="botanic plantLeft" aria-hidden="true"><use href="#botanic-leaf"/></svg><svg class="botanic plantRight" aria-hidden="true"><use href="#botanic-leaf"/></svg><div class="campaignInner"><div class="campaignPhoto"><span class="natalBadge"></span><img></div><div class="campaignCopy"><span class="eyebrow">COLEÇÃO DE NATAL 2026</span><h1>Kit de Natal<br><em></em></h1><p>Difusor de Varetas + Home Spray + pano de louça natalino, na caixa de presente.</p><div class="natalHeroPrice"><strong></strong><span></span></div><div class="natalHeroActions"><a class="button" target="_blank" rel="noopener">Quero esse kit</a><a class="natalHeroAll" href="#natal">Ver os 4 kits ↓</a></div><span class="campaignSignature">TBC · CASA & BEM-ESTAR</span></div></div>';
+    slide.querySelector('.natalBadge').textContent = NATAL_BADGE;
+    const img = slide.querySelector('img'); img.src = 'assets/' + k.image + '.jpg'; img.alt = 'Kit de Natal TBC ' + k.name + ': difusor, home spray e pano de louça natalino';
+    if (!i) img.fetchPriority = 'high';
+    slide.querySelector('h1 em').textContent = k.name + '.';
+    slide.querySelector('.natalHeroPrice strong').textContent = money(NATAL_PRICE.local);
+    slide.querySelector('.natalHeroPrice span').textContent = 'entrega local · ' + money(NATAL_PRICE.shopee) + ' pela Shopee';
+    slide.querySelector('.button').href = 'https://wa.me/5547991303031?text=' + encodeURIComponent('Olá! Quero o Kit de Natal TBC ' + k.name + ' 🎄');
+    box.append(slide);
+    const dot = document.createElement('button'); dot.dataset.campaignDot = i; dot.setAttribute('aria-label', 'Ver Kit ' + k.name);
+    if (!i) dot.setAttribute('aria-current', 'true');
+    dotsBox.append(dot);
+  });
+  $('campaignCount').textContent = '01 / ' + String(NATAL.length).padStart(2, '0');
+})();
+
 // Abertura em três cenas: fotos preservadas e movimento nos elementos da página.
 (() => {
   const campaign = document.querySelector('.campaign');
@@ -249,7 +277,7 @@ render();
       if (i === current) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
-    $('campaignCount').textContent = String(current + 1).padStart(2, '0') + ' / 03';
+    $('campaignCount').textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
   }
   function updatePause() {
     campaign.classList.toggle('isPaused', paused);
@@ -266,6 +294,25 @@ render();
   document.querySelectorAll('[data-product]').forEach(a => a.onclick = () => {
     $('search').value = a.dataset.product; setCategory('Corpo');
   });
-  campaign.querySelector('[data-category]').onclick = () => {$('search').value = ''; setCategory('Kits');};
+  const kitButton = campaign.querySelector('[data-category]');
+  if (kitButton) kitButton.onclick = () => {$('search').value = ''; setCategory('Kits');};
   show(0); updatePause();
 })();
+// Coleção de Natal: um cartão por kit; o botão abre o WhatsApp com o nome do kit.
+function renderNatal() {
+  const section = $('natal'); if (!section) return;
+  if (typeof NATAL === 'undefined' || !NATAL.length) { section.hidden = true; return; }
+  $('natalGrid').replaceChildren();
+  for (const k of NATAL) {
+    const card = document.createElement('article'); card.className = 'natalCard';
+    card.innerHTML = '<div class="natalPhoto"><span class="natalBadge"></span><img loading="lazy"></div><div class="natalInfo"><span class="eyebrow">Kit de Natal TBC</span><h3></h3><div class="natalPrices"><strong></strong><span></span></div><a class="natalBuy" target="_blank" rel="noopener">Quero esse kit</a></div>';
+    card.querySelector('.natalBadge').textContent = NATAL_BADGE;
+    const img = card.querySelector('img'); img.src = 'assets/' + k.image + '.jpg'; img.alt = 'Kit de Natal TBC ' + k.name + ': difusor, home spray e pano de louça natalino';
+    card.querySelector('h3').textContent = k.name;
+    card.querySelector('strong').textContent = money(NATAL_PRICE.local);
+    card.querySelector('.natalPrices span').textContent = 'entrega local · ' + money(NATAL_PRICE.shopee) + ' pela Shopee';
+    card.querySelector('.natalBuy').href = 'https://wa.me/5547991303031?text=' + encodeURIComponent('Olá! Quero o Kit de Natal TBC ' + k.name + ' 🎄');
+    $('natalGrid').append(card);
+  }
+}
+renderNatal();
